@@ -23,6 +23,7 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
    not land among the data and coaching threads. Same address /photos uses. */
 const CREATIVE_EMAIL = 'dkworkz7@gmail.com';
 
+
 const QUESTIONS = [
   {
     n: '1',
@@ -146,9 +147,12 @@ export default function ServicesPage() {
             project and I will give you a number.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={`mailto:${CREATIVE_EMAIL}?subject=Video%20editing`} className="btn-primary gap-2">
+            <a href="/videos" className="btn-primary">
+              Watch the cuts →
+            </a>
+            <a href={`mailto:${CREATIVE_EMAIL}?subject=Video%20editing`} className="btn-secondary gap-2">
               <MailIcon />
-              Email me →
+              Email me
             </a>
             <a
               href="https://www.instagram.com/dkworkz7/"
@@ -158,14 +162,6 @@ export default function ServicesPage() {
             >
               <InstagramIcon />
               DM @dkworkz7
-            </a>
-            <a
-              href="https://www.youtube.com/@dkworkz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              Watch on YouTube
             </a>
           </div>
         </div>
