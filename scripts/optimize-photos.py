@@ -4,10 +4,16 @@
     Web (default):  python3 scripts/optimize-photos.py grad ~/Desktop/"Sam's Grad"/IMG_01.JPG ...
     Instagram:      python3 scripts/optimize-photos.py --ig -o ~/Desktop/ig-grad grad <files...>
 
-Web mode writes public/photos/<section>/<section>-01.webp and up: longest edge
-1600px, WebP at q80. That is enough for a full-width phone and a 4-up grid on
-a laptop, and small enough that a 15 frame set is a couple of MB. It then
-prints the lines to paste into app/photos/photos.ts.
+Web mode writes public/photos/<section>/<section>-<source name>.webp: longest
+edge 1600px, WebP at q80. That is enough for a full-width phone and a 3-up
+grid on a laptop, and small enough that a 15 frame set is a couple of MB. It
+then prints the lines to paste into app/photos/photos.ts.
+
+Web files are named after the frame they came from, never after their place
+on the page. Numbering by position means reordering the gallery rewrites
+different pictures under the same URLs, and browsers and the CDN cache those
+URLs hard, so visitors keep seeing the old set. Order lives in photos.ts,
+where changing it costs nothing.
 
 Instagram mode writes 1080x1350 JPEGs, the 4:5 crop at the size Instagram
 serves, numbered in the order given so they upload in sequence. Those do not
@@ -27,6 +33,7 @@ Needs Pillow: pip3 install Pillow
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -98,10 +105,12 @@ def main() -> None:
             continue
 
         if args.ig:
+            # Instagram uploads in filename order, so here position is the name.
             dst = out / f"{i:02d}.jpg"
             instagram(src, dst)
         else:
-            dst = out / f"{args.section}-{i:02d}.webp"
+            stem = re.sub(r"[^a-z0-9]+", "-", src.stem.lower()).strip("-")
+            dst = out / f"{args.section}-{stem}.webp"
             web(src, dst)
 
         written.append(dst)
