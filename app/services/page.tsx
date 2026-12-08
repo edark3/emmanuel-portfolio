@@ -19,6 +19,10 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
   );
 }
 
+/* Creative work runs through the photography account, so those inquiries do
+   not land among the data and coaching threads. Same address /photos uses. */
+const CREATIVE_EMAIL = 'dkworkz7@gmail.com';
+
 const QUESTIONS = [
   {
     n: '1',
@@ -46,7 +50,8 @@ export default function ServicesPage() {
 
       <h1 className="text-3xl font-semibold mb-2">Work with me</h1>
       <p className="muted mb-12">
-        Three things I do outside my day job. Data work for businesses, and coaching for people.
+        Five things I do outside my day job. Data work for businesses, creative work behind the
+        camera, and coaching for people.
       </p>
 
       {/* DATA CONSULTING */}
@@ -86,6 +91,73 @@ export default function ServicesPage() {
             <MailIcon />
             Tell me about your business →
           </a>
+        </div>
+      </section>
+
+      {/* PHOTOGRAPHY */}
+      <section className="mb-12">
+        <div className="flex flex-wrap items-center gap-2 mb-1">
+          <h2 className="text-xl font-semibold">Photography</h2>
+          <span className="glass px-2.5 py-1 rounded-full text-xs muted whitespace-nowrap">dkworkz</span>
+        </div>
+        <p className="muted text-sm mb-6">
+          Grad sessions, events and portraits. Natural light, minimal setup, and a shoot that moves at
+          a pace you can actually enjoy. Chicago and Champaign, travel on request.
+        </p>
+
+        <div className="panel p-6">
+          <p className="muted text-sm mb-4">
+            You get the edited set, colour graded and ready to post, sized for both print and feed.
+            Turnaround is about a week, faster if you need frames the same day.
+          </p>
+          <p className="muted text-sm mb-4">
+            Pricing depends on length, location and how many people are in it. Tell me what the day
+            looks like and I will give you a number.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href="/photos" className="btn-primary">
+              See the work →
+            </a>
+            <a href={`mailto:${CREATIVE_EMAIL}?subject=Shoot%20inquiry`} className="btn-secondary gap-2">
+              <MailIcon />
+              Book a shoot
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* VIDEO EDITING */}
+      <section className="mb-12">
+        <h2 className="text-xl font-semibold mb-1">Video Editing</h2>
+        <p className="muted text-sm mb-6">
+          Short form that holds attention. Reels, event recaps and highlight cuts, built around the
+          moments worth keeping rather than everything that happened.
+        </p>
+
+        <div className="panel p-6">
+          <p className="muted text-sm mb-4">
+            Send the footage and tell me where it is going, because a reel and a highlight reel are
+            not the same edit. You get the cut, colour and sound, delivered in the sizes each platform
+            actually wants.
+          </p>
+          <p className="muted text-sm mb-4">
+            Pricing depends on length and how much footage there is to go through. Tell me about the
+            project and I will give you a number.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href={`mailto:${CREATIVE_EMAIL}?subject=Video%20editing`} className="btn-primary gap-2">
+              <MailIcon />
+              Tell me about the project →
+            </a>
+            <a
+              href="https://www.youtube.com/@dkworkz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              Watch on YouTube
+            </a>
+          </div>
         </div>
       </section>
 
