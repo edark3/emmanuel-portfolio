@@ -59,23 +59,40 @@ export default function Gallery({ sections }: { sections: PhotoSection[] }) {
             <h2 className="section-title">{section.title}</h2>
             <p className="muted mt-2 measure">{section.blurb}</p>
 
-            <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              {section.photos.map((photo, i) => (
-                <button
-                  key={photo.src}
-                  onClick={() => setOpen(base + i)}
-                  aria-label={`Open photo: ${photo.alt}`}
-                  className="panel relative aspect-[4/5] w-full overflow-hidden group"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 288px"
-                    className="object-cover transition duration-300 group-hover:scale-[1.03]"
-                  />
-                </button>
-              ))}
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+              {section.photos.map((photo, i) => {
+                /* The first frame leads at twice the size. One deliberate step
+                   in scale reads as an opening shot; varying every tile reads
+                   as a moodboard, which is not what a booking page is. */
+                const lead = i === 0;
+
+                return (
+                  <button
+                    key={photo.src}
+                    onClick={() => setOpen(base + i)}
+                    aria-label={`Open photo: ${photo.alt}`}
+                    className={`panel relative w-full overflow-hidden group ${
+                      lead
+                        ? 'col-span-2 aspect-[4/5] sm:row-span-2 sm:aspect-auto sm:h-full'
+                        : 'aspect-[4/5]'
+                    }`}
+                  >
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes={
+                        lead
+                          ? '(max-width: 640px) 100vw, (max-width: 1024px) 66vw, 640px'
+                          : '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 320px'
+                      }
+                      /* Heads sit near the top of a portrait frame, so a centred
+                         crop takes the chin. Same 35% cut the Instagram crops use. */
+                      className="object-cover object-[50%_35%] transition duration-300 group-hover:scale-[1.03]"
+                    />
+                  </button>
+                );
+              })}
             </div>
           </section>
         );
