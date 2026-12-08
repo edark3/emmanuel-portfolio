@@ -2,7 +2,10 @@ import { Mail } from 'lucide-react';
 import Gallery from './Gallery';
 import { SECTIONS, SHOOTER_CREDIT } from './photos';
 
-const EMAIL = 'emmandark7@gmail.com';
+/* The shoot inbox, which is not the one the rest of the site uses. Booking
+   mail goes to the photography account so it does not land among the data
+   and engineering threads. */
+const EMAIL = 'dkworkz7@gmail.com';
 const INSTAGRAM = 'https://www.instagram.com/dkworkz7/';
 const INSTAGRAM_HANDLE = 'dkworkz7';
 
