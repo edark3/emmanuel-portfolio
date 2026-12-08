@@ -481,6 +481,7 @@ export default function Page() {
         <span className="flex items-center gap-4">
           <a href="/linkedin" className="link-accent">LinkedIn highlights</a>
           <a href="/creatives" className="link-accent">Creatives</a>
+          <a href="/photos" className="link-accent">Photos</a>
         </span>
       </footer>
     </div>
