@@ -4,10 +4,11 @@
     Web (default):  python3 scripts/optimize-photos.py grad ~/Desktop/"Sam's Grad"/IMG_01.JPG ...
     Instagram:      python3 scripts/optimize-photos.py --ig -o ~/Desktop/ig-grad grad <files...>
 
-Web mode writes public/photos/<section>/<section>-<source name>.webp: longest
-edge 1600px, WebP at q80. That is enough for a full-width phone and a 3-up
-grid on a laptop, and small enough that a 15 frame set is a couple of MB. It
-then prints the lines to paste into app/photos/photos.ts.
+Web mode writes public/photos/<section>/<section>-<source name>.webp at q80,
+longest edge 1600px for a portrait frame and 2400px for a landscape one, since
+landscape frames are shown about twice as wide. That is enough for a full-width
+phone and the grid on a laptop, and small enough that a 15 frame set is a few
+MB. It then prints the lines to paste into app/photos/photos.ts.
 
 Web files are named after the frame they came from, never after their place
 on the page. Numbering by position means reordering the gallery rewrites
@@ -42,7 +43,12 @@ try:
 except ImportError:
     sys.exit("Pillow is not installed. Run: pip3 install Pillow")
 
-WEB_EDGE = 1600
+# Longest edge, by how the frame was shot. A portrait tile is at most a third
+# of the grid wide, so 1600 still covers it at 2x. A landscape frame leads at
+# the full width of the page, which is roughly twice that, so it gets more
+# pixels rather than being upscaled by the browser on a retina screen.
+WEB_EDGE_PORTRAIT = 1600
+WEB_EDGE_LANDSCAPE = 2400
 WEB_QUALITY = 80
 
 IG_W, IG_H = 1080, 1350
@@ -62,7 +68,8 @@ def load(path: Path) -> Image.Image:
 
 def web(src: Path, dst: Path) -> None:
     im = load(src)
-    im.thumbnail((WEB_EDGE, WEB_EDGE), Image.LANCZOS)
+    edge = WEB_EDGE_LANDSCAPE if im.width > im.height else WEB_EDGE_PORTRAIT
+    im.thumbnail((edge, edge), Image.LANCZOS)
     im.save(dst, "WEBP", quality=WEB_QUALITY, method=6)
 
 
@@ -84,7 +91,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--ig", action="store_true", help="Instagram 4:5 crops instead of web WebP")
     ap.add_argument("-o", dest="out", help="output directory, required with --ig")
-    ap.add_argument("section", help="grad, lifestyle or pov")
+    ap.add_argument("section", help="the section id in photos.ts, e.g. grad or sports")
     ap.add_argument("images", nargs="+")
     args = ap.parse_args()
 

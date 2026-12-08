@@ -9,7 +9,7 @@ const EMAIL = 'dkworkz7@gmail.com';
 const INSTAGRAM = 'https://www.instagram.com/dkworkz7/';
 const INSTAGRAM_HANDLE = 'dkworkz7';
 
-const DESCRIPTION = 'Grad sessions, events, portraits. Photos by Emmanuel Darkwa.';
+const DESCRIPTION = 'Grad sessions, portraits, game day. Photos by Emmanuel Darkwa.';
 
 /*
  * This URL goes in an Instagram bio, so the unfurl is the first thing most
@@ -66,7 +66,7 @@ export default function PhotosPage() {
 
       <h1 className="display">Photos</h1>
       <p className="lede mt-5 measure-wide">
-        Grad sessions, events, portraits. Chicago and Champaign, travel on request.
+        Grad sessions, portraits, game day. Chicago and Champaign, travel on request.
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">
