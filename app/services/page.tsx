@@ -135,6 +135,7 @@ export default function ServicesPage() {
         </p>
 
         <div className="panel p-6">
+          <div className="text-lg font-semibold mb-2">Need a video editor?</div>
           <p className="muted text-sm mb-4">
             Send the footage and tell me where it is going, because a reel and a highlight reel are
             not the same edit. You get the cut, colour and sound, delivered in the sizes each platform
@@ -147,7 +148,16 @@ export default function ServicesPage() {
           <div className="flex flex-wrap gap-3">
             <a href={`mailto:${CREATIVE_EMAIL}?subject=Video%20editing`} className="btn-primary gap-2">
               <MailIcon />
-              Tell me about the project →
+              Email me →
+            </a>
+            <a
+              href="https://www.instagram.com/dkworkz7/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary gap-2"
+            >
+              <InstagramIcon />
+              DM @dkworkz7
             </a>
             <a
               href="https://www.youtube.com/@dkworkz"
