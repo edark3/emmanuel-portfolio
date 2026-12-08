@@ -8,6 +8,15 @@ const REELS = [
   },
 ];
 
+function CameraIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </svg>
+  );
+}
+
 function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -27,6 +36,22 @@ export default function CreativesPage() {
 
       <h1 className="text-3xl font-semibold mb-2">Creatives</h1>
       <p className="muted mb-6">Sports, tech, fashion, and hoops. Content that reflects how I move.</p>
+
+      {/* Above the Instagram links on purpose. Every other link on this page
+          sends a visitor off the site, and this is the one that leads to the
+          booking page, so it goes first. */}
+      <div className="panel p-6 mb-6">
+        <div className="flex items-center gap-2 mb-1">
+          <CameraIcon className="w-5 h-5 muted" />
+          <div className="text-lg font-semibold">Photography</div>
+        </div>
+        <p className="muted text-sm mb-4">
+          Grad sessions, events, and portraits. Chicago and Champaign, travel on request.
+        </p>
+        <a href="/photos" className="btn-primary">
+          See the photos
+        </a>
+      </div>
 
       <div className="flex flex-wrap gap-3 mb-10">
         <a
