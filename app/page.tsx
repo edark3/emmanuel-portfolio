@@ -482,6 +482,7 @@ export default function Page() {
           <a href="/linkedin" className="link-accent">LinkedIn highlights</a>
           <a href="/creatives" className="link-accent">Creatives</a>
           <a href="/photos" className="link-accent">Photos</a>
+          <a href="/videos" className="link-accent">Videos</a>
         </span>
       </footer>
     </div>

@@ -38,19 +38,25 @@ export default function CreativesPage() {
       <p className="muted mb-6">Sports, tech, fashion, and hoops. Content that reflects how I move.</p>
 
       {/* Above the Instagram links on purpose. Every other link on this page
-          sends a visitor off the site, and this is the one that leads to the
-          booking page, so it goes first. */}
+          sends a visitor off the site, and these two lead to the booking
+          pages, so they go first. */}
       <div className="panel p-6 mb-6">
         <div className="flex items-center gap-2 mb-1">
           <CameraIcon className="w-5 h-5 muted" />
-          <div className="text-lg font-semibold">Photography</div>
+          <div className="text-lg font-semibold">Photo &amp; Video</div>
         </div>
         <p className="muted text-sm mb-4">
-          Grad sessions, events, and portraits. Chicago and Champaign, travel on request.
+          Grad sessions, events, and portraits. Reels and highlight cuts. Chicago and Champaign,
+          travel on request.
         </p>
-        <a href="/photos" className="btn-primary">
-          See the photos
-        </a>
+        <div className="flex flex-wrap gap-3">
+          <a href="/photos" className="btn-primary">
+            See the photos
+          </a>
+          <a href="/videos" className="btn-secondary">
+            Watch the cuts
+          </a>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-3 mb-10">

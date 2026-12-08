@@ -23,6 +23,7 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
    not land among the data and coaching threads. Same address /photos uses. */
 const CREATIVE_EMAIL = 'dkworkz7@gmail.com';
 
+
 const QUESTIONS = [
   {
     n: '1',
@@ -135,6 +136,7 @@ export default function ServicesPage() {
         </p>
 
         <div className="panel p-6">
+          <div className="text-lg font-semibold mb-2">Need a video editor?</div>
           <p className="muted text-sm mb-4">
             Send the footage and tell me where it is going, because a reel and a highlight reel are
             not the same edit. You get the cut, colour and sound, delivered in the sizes each platform
@@ -145,17 +147,21 @@ export default function ServicesPage() {
             project and I will give you a number.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={`mailto:${CREATIVE_EMAIL}?subject=Video%20editing`} className="btn-primary gap-2">
+            <a href="/videos" className="btn-primary">
+              Watch the cuts →
+            </a>
+            <a href={`mailto:${CREATIVE_EMAIL}?subject=Video%20editing`} className="btn-secondary gap-2">
               <MailIcon />
-              Tell me about the project →
+              Email me
             </a>
             <a
-              href="https://www.youtube.com/@dkworkz"
+              href="https://www.instagram.com/dkworkz7/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary"
+              className="btn-secondary gap-2"
             >
-              Watch on YouTube
+              <InstagramIcon />
+              DM @dkworkz7
             </a>
           </div>
         </div>

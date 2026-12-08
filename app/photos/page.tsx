@@ -97,6 +97,25 @@ export default function PhotosPage() {
         <p className="muted mt-16">The sets go up this month. Email or DM in the meantime.</p>
       )}
 
+      {/* Video sits at the bottom and nowhere else. At the top it would
+          compete with the booking ask this page exists to make; down here the
+          reader has already been through the work, so a second offer costs
+          nothing. Thin on purpose: the cuts are on /videos. */}
+      <section className="panel p-6 mt-20">
+        <div className="text-lg font-semibold mb-1">Need a video editor?</div>
+        <p className="muted text-sm mb-4">
+          I cut reels, event recaps and highlights too.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a href="/videos" className="btn-primary">
+            Watch the cuts →
+          </a>
+          <a href={`mailto:${EMAIL}?subject=Video%20editing`} className="btn-secondary">
+            <Mail className="w-4 h-4 mr-2" /> Email me
+          </a>
+        </div>
+      </section>
+
       {SHOOTER_CREDIT.handle && (
         <p className="faint mt-20 pt-8" style={{ borderTop: '1px solid var(--rule)' }}>
           {SHOOTER_CREDIT.note}{' '}
