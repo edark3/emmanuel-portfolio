@@ -4,8 +4,8 @@ import { VIDEOS } from './videos';
 /* Creative work runs through the photography account, same as /photos, so
    these inquiries do not land among the data and engineering threads. */
 const EMAIL = 'dkworkz7@gmail.com';
-const INSTAGRAM = 'https://www.instagram.com/dkworkz7/';
-const INSTAGRAM_HANDLE = 'dkworkz7';
+const INSTAGRAM = 'https://www.instagram.com/dkwrkz/';
+const INSTAGRAM_HANDLE = 'dkwrkz';
 const YOUTUBE = 'https://www.youtube.com/@dkworkz';
 
 const DESCRIPTION = 'Reels, event recaps, highlight cuts. Video by Emmanuel Darkwa.';

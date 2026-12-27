@@ -155,13 +155,13 @@ export default function ServicesPage() {
               Email me
             </a>
             <a
-              href="https://www.instagram.com/dkworkz7/"
+              href="https://www.instagram.com/dkwrkz/"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary gap-2"
             >
               <InstagramIcon />
-              DM @dkworkz7
+              DM @dkwrkz
             </a>
           </div>
         </div>

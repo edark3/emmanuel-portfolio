@@ -9,6 +9,13 @@
  * view counts stay on the post and a cut taken down there disappears here
  * too, rather than leaving a dead file in the repo.
  *
+ * That is exactly what happened in December 2026: the account these were
+ * posted from was hacked and removed, so both embeds started returning
+ * "the post may have been removed" and the page showed two dead frames.
+ * The list is empty until the cuts are reposted from @dkwrkz, at which
+ * point the new shortcodes go in below. The page renders a short note in
+ * place of the grid while this is empty, so an empty list is safe to ship.
+ *
  * `title` and `blurb` are what make someone press play, so they describe the
  * cut rather than numbering it. A video with no title falls back to a plain
  * label, but it is worth writing one.
@@ -20,15 +27,4 @@ export type Video = {
   blurb: string;
 };
 
-export const VIDEOS: Video[] = [
-  {
-    id: 'DAG_7U3PGvb',
-    title: 'Hoops',
-    blurb: 'Sports and hoops culture, cut for the feed.',
-  },
-  {
-    id: 'DAMicmdPPtl',
-    title: 'Reel',
-    blurb: 'Short form, shot and cut.',
-  },
-];
+export const VIDEOS: Video[] = [];
