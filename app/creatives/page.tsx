@@ -1,12 +1,12 @@
 'use client';
 
-const REELS = [
-  {
-    label: 'Reel — Sports & Hoops',
-    description: 'Content covering hoops culture, sports, and lifestyle.',
-    href: 'https://www.instagram.com/reel/DAG_7U3PGvb/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==',
-  },
-];
+/*
+ * Reels linked here live on Instagram, so one taken down there leaves a dead
+ * link here. The only entry pointed at a post on the account that was hacked
+ * and removed in December 2026, so it is gone until the cut is reposted from
+ * @dkwrkz. The section below hides itself while this is empty.
+ */
+const REELS: { label: string; description: string; href: string }[] = [];
 
 function CameraIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -70,16 +70,17 @@ export default function CreativesPage() {
           @emandarkwa · Tech, Fashion & Lifestyle
         </a>
         <a
-          href="https://www.instagram.com/dkworkz7/"
+          href="https://www.instagram.com/dkwrkz/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-sm transition"
         >
           <InstagramIcon />
-          @dkworkz7 · Creatives
+          @dkwrkz · Creatives
         </a>
       </div>
 
+      {REELS.length > 0 && (<>
       <h2 className="text-xl font-semibold mb-3">Reels & Content</h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
         {REELS.map((r, i) => (
@@ -99,6 +100,7 @@ export default function CreativesPage() {
           </a>
         ))}
       </div>
+      </>)}
 
       {/* PERSONAL TRAINING */}
       <div className="panel p-6 mb-6">
@@ -157,13 +159,13 @@ export default function CreativesPage() {
             DM @emandarkwa
           </a>
           <a
-            href="https://www.instagram.com/dkworkz7/"
+            href="https://www.instagram.com/dkwrkz/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-white/10 hover:bg-white/15 border border-white/10 transition"
           >
             <InstagramIcon />
-            DM @dkworkz7
+            DM @dkwrkz
           </a>
         </div>
       </div>

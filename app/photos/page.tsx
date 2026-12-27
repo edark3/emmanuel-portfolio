@@ -6,8 +6,8 @@ import { SECTIONS, SHOOTER_CREDIT } from './photos';
    mail goes to the photography account so it does not land among the data
    and engineering threads. */
 const EMAIL = 'dkworkz7@gmail.com';
-const INSTAGRAM = 'https://www.instagram.com/dkworkz7/';
-const INSTAGRAM_HANDLE = 'dkworkz7';
+const INSTAGRAM = 'https://www.instagram.com/dkwrkz/';
+const INSTAGRAM_HANDLE = 'dkwrkz';
 
 const DESCRIPTION = 'Grad sessions, portraits, game day. Photos by Emmanuel Darkwa.';
 
